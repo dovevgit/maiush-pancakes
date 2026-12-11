@@ -141,14 +141,17 @@
     font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 4rem);
     line-height: 1; margin: 0 0 .6em; color: var(--raspberry);
   }
-  .menu-list { list-style: none; padding: 0; margin: 0; max-width: 760px; }
-  .menu-list li {
-    display: grid; grid-template-columns: 1fr auto; gap: 4px 24px;
-    padding: 22px 0; border-bottom: 2px dashed rgba(185,112,42,.45);
-  }
-  .menu-list h3 { font-family: var(--display); font-weight: 600; font-size: 1.5rem; margin: 0; color: var(--maple); }
-  .menu-list p { margin: 0; grid-column: 1 / 2; max-width: 52ch; }
-  .menu-list .price { font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--syrup); grid-row: 1 / 3; grid-column: 2; align-self: center; }
+  .menu-group { font-family: var(--display); font-weight: 600; font-size: 1.6rem; color: var(--maple); margin: 1.6em 0 .8em; }
+  .dishes { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3vw, 36px); }
+  .dishes.three { grid-template-columns: repeat(3, 1fr); }
+  .dishes.four { grid-template-columns: repeat(4, 1fr); }
+  .dishes img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; border-radius: 28px; }
+  .dish-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 14px; padding-bottom: 8px; border-bottom: 2px dashed rgba(185,112,42,.45); }
+  .dishes h4 { font-family: var(--display); font-weight: 600; font-size: 1.35rem; margin: 0; color: var(--maple); }
+  .dishes .price { font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--syrup); }
+  .dishes p { margin: 8px 0 0; font-size: .98rem; max-width: 40ch; }
+  @media (max-width: 900px) { .dishes.three, .dishes.four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .dishes.three { grid-template-columns: 1fr; } .dishes.four { grid-template-columns: repeat(2, 1fr); } .dishes h4, .dishes .price { font-size: 1.1rem; } .dishes p { font-size: .9rem; } }
 
   .visit { background: var(--maple); color: var(--cream); padding: clamp(64px, 10vw, 128px) clamp(20px, 6vw, 96px) 48px; }
   .visit h2 { color: var(--cream); }
@@ -219,10 +222,48 @@
 
   <section class="menu" id="menu">
     <h2>מה בוחרים היום?</h2>
-    <ul class="menu-list">
-      <li><h3>הקלאסית</h3><p>שלושה פנקייקים, חמאה וסירופ מייפל.</p><span class="price">₪42</span></li>
-      <li><h3>הר הקצפת</h3><p>הקלאסית, עם הר של קצפת טרייה מעל.</p><span class="price">₪49</span></li>
-      <li><h3>מאיוש המלאה</h3><p>קצפת, פירות יער טריים וסוכריות צבעוניות. בדיוק כמו שראיתם למעלה.</p><span class="price">₪58</span></li>
+
+    <h3 class="menu-group">פנקייקים</h3>
+    <ul class="dishes three">
+      <li>
+        <img src="menu/classic.webp" alt="שלושה פנקייקים עם חמאה וסירופ מייפל" width="800" height="800" loading="lazy">
+        <div class="dish-head"><h4>הקלאסית</h4><span class="price">₪42</span></div>
+        <p>שלושה פנקייקים, חמאה וסירופ מייפל.</p>
+      </li>
+      <li>
+        <img src="menu/cream.webp" alt="שלושה פנקייקים עם סירופ והר של קצפת" width="800" height="800" loading="lazy">
+        <div class="dish-head"><h4>הר הקצפת</h4><span class="price">₪49</span></div>
+        <p>הקלאסית, עם הר של קצפת טרייה מעל.</p>
+      </li>
+      <li>
+        <img src="menu/full.webp" alt="ערימת פנקייקים עם קצפת, פירות יער וסוכריות צבעוניות" width="800" height="800" loading="lazy">
+        <div class="dish-head"><h4>מאיוש המלאה</h4><span class="price">₪58</span></div>
+        <p>קצפת, פירות יער טריים וסוכריות צבעוניות. בדיוק כמו שראיתם למעלה.</p>
+      </li>
+    </ul>
+
+    <h3 class="menu-group">מילקשייקים</h3>
+    <ul class="dishes four">
+      <li>
+        <img src="menu/shake-chocolate.webp" alt="מילקשייק שוקולד עם קצפת ורוטב שוקולד" width="800" height="800" loading="lazy">
+        <div class="dish-head"><h4>שוקולד</h4><span class="price">₪26</span></div>
+        <p>רוטב שוקולד על הכוס ושבבי שוקולד מריר.</p>
+      </li>
+      <li>
+        <img src="menu/shake-strawberry.webp" alt="מילקשייק תות עם קצפת ותות שלם" width="800" height="800" loading="lazy">
+        <div class="dish-head"><h4>תות</h4><span class="price">₪26</span></div>
+        <p>תותים טריים, רוטב תות ותות שלם למעלה.</p>
+      </li>
+      <li>
+        <img src="menu/shake-vanilla.webp" alt="מילקשייק וניל עם קצפת ומקל וניל" width="800" height="800" loading="lazy">
+        <div class="dish-head"><h4>וניל</h4><span class="price">₪24</span></div>
+        <p>וניל אמיתי, עם הנקודות השחורות.</p>
+      </li>
+      <li>
+        <img src="menu/shake-caramel.webp" alt="מילקשייק קרמל מלוח עם קצפת ורוטב קרמל" width="800" height="800" loading="lazy">
+        <div class="dish-head"><h4>קרמל מלוח</h4><span class="price">₪28</span></div>
+        <p>רוטב קרמל ופתיתי מלח ים.</p>
+      </li>
     </ul>
   </section>
 
