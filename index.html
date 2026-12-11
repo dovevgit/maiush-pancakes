@@ -312,11 +312,25 @@
       x = W / 2 - iw * s * 0.665;
       y = H * 0.37 - ih * s * 0.5;
     } else {
-      s = Math.max(W / iw, H / ih);
-      x = W - iw * s + W * 0.045;   // stack sits on the right, text on the left
+      s = Math.min(Math.max(W / iw, H / ih), (1.25 * W) / iw);   // keep the stack under ~60% of the width
+      x = W * 0.975 - iw * s * 0.92;   // stack sits on the right, text on the left
       y = (H - ih * s) / 2;
     }
     ctx.drawImage(im, x, y, iw * s, ih * s);
+    if (x > 0) {
+      // narrow screens: blend the left edge of the frame into the background
+      const lg = ctx.createLinearGradient(x, 0, x + W * 0.08, 0);
+      lg.addColorStop(0, bg); lg.addColorStop(1, bg + "00");
+      ctx.fillStyle = lg; ctx.fillRect(x, 0, W * 0.08, H);
+    }
+    if (W / H >= 1 && y > 0) {
+      const tg = ctx.createLinearGradient(0, y, 0, y + H * 0.08);
+      tg.addColorStop(0, bg); tg.addColorStop(1, bg + "00");
+      ctx.fillStyle = tg; ctx.fillRect(0, y, W, H * 0.08);
+      const bgr = ctx.createLinearGradient(0, y + ih * s - H * 0.08, 0, y + ih * s);
+      bgr.addColorStop(0, bg + "00"); bgr.addColorStop(1, bg);
+      ctx.fillStyle = bgr; ctx.fillRect(0, y + ih * s - H * 0.08, W, H * 0.08 + 1);
+    }
     if (W / H < 1) {
       // soft fade from the frame into the flat background, so the crop edge never shows
       const g = ctx.createLinearGradient(0, y + ih * s - H * 0.12, 0, y + ih * s);
