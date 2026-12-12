@@ -118,7 +118,7 @@
   .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; max-width: 900px; margin-bottom: 48px; }
   .visit h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--syrup); margin: 0 0 .3em; }
   .visit p { margin: 0; }
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(243,233,218,.2); padding-top: 28px; font-size: .9rem; opacity: .85; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 20px; border-top: 1px solid rgba(243,233,218,.2); padding-top: 28px; font-size: .9rem; opacity: .85; }
   .foot img { height: 56px; width: auto; }
 
 
@@ -146,7 +146,6 @@
 
 <header class="bar">
   <a class="logo-pill" href="#top" aria-label="מאיוש פנקייקס, לראש העמוד"><img src="assets/logo-horizontal.svg" alt="מאיוש פנקייקס" width="300" height="111"></a>
-  <a class="btn" href="#visit">להזמנת שולחן</a>
 </header>
 
 <main id="top">
@@ -222,15 +221,13 @@
   </section>
 
   <section class="visit" id="visit">
-    <h2>שומרים לכם מקום</h2>
+    <h2>מחכים לכם</h2>
     <div class="visit-grid">
-      <div><h3>איפה</h3><p>רחוב הסירופ 12, חיפה</p></div>
-      <div><h3>מתי</h3><p>ראשון עד חמישי 8:00 עד 15:00<br>שישי 8:00 עד 13:00</p></div>
-      <div><h3>הזמנות</h3><p><a class="btn light" href="#visit">להזמנת שולחן</a></p></div>
+      <div><h3>איפה</h3><p>מרכז מסחרי רמת הנשיא</p></div>
+      <div><h3>מתי</h3><p>9:00 בבוקר עד 19:00 בערב</p></div>
     </div>
     <div class="foot">
-      <img src="assets/logo-horizontal-dark.svg" alt="" width="151" height="56">
-      <span>מאיוש פנקייקס. אתר תדמית לדוגמה.</span>
+      <img src="assets/logo-horizontal-dark.svg" alt="מאיוש פנקייקס" width="151" height="56">
     </div>
   </section>
 </main>
