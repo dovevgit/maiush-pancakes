@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>מאיוש פנקייקס | אצלנו זה רק מתחיל</title>
-<meta name="description" content="מאיוש פנקייקס: פנקייקים אווריריים עם סירופ מייפל, הר של קצפת, פירות יער וסוכריות צבעוניות.">
+<meta name="description" content="מאיוש פנקייקס: שלושה פנקייקים, קצפת וסירופ. את התוספות אתם בוחרים, והטעם מווווושלם.">
 <meta name="theme-color" content="#A3263D">
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -12,128 +12,88 @@
 <meta property="og:title" content="מאיוש פנקייקס">
 <meta property="og:description" content="אצלנו זה רק מתחיל. את התוספות אתם בוחרים, והטעם מווווושלם.">
 <meta property="og:image" content="assets/poster.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/karantina-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Karantina"; src: url(fonts/karantina-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Rubik"; src: url(fonts/rubik-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Rubik"; src: url(fonts/rubik-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Fredoka"; src: url(fonts/fredoka-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
   :root {
     --raspberry: #A3263D;
     --syrup: #B9702A;
     --cream: #F3E9DA;
     --maple: #3B1A10;
     --ink: #2A120B;
-    --bg: #e7ccc3;
+    --poster: "Karantina", "Rubik", system-ui, sans-serif;
     --display: "Fredoka", "Rubik", system-ui, sans-serif;
     --body: "Rubik", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
+  body { margin: 0; background: #a16842; color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--syrup); outline-offset: 3px; border-radius: 6px; }
 
-  /* header */
-  .bar {
-    position: fixed; inset: 0 0 auto 0; z-index: 10;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 18px clamp(18px, 4vw, 48px);
-    pointer-events: none;
-  }
+  .bar { position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(18px, 4vw, 48px); pointer-events: none; }
   .bar > * { pointer-events: auto; }
-  .logo-pill { background: var(--cream); border-radius: 999px; padding: 6px 18px 6px 10px; display:block; }
+  .logo-pill { background: var(--cream); border-radius: 999px; padding: 6px 18px 6px 10px; display: block; }
   .bar img { height: clamp(44px, 6vw, 64px); width: auto; display: block; }
-  .btn {
-    display: inline-block;
-    font-family: var(--display); font-weight: 600; font-size: 1.05rem;
-    text-decoration: none;
-    background: var(--raspberry); color: var(--cream);
-    padding: .7em 1.4em; border-radius: 999px;
-    transition: transform .15s ease, background .15s ease;
-  }
+  .btn { display: inline-block; font-family: var(--display); font-weight: 600; font-size: 1.05rem; text-decoration: none; background: var(--raspberry); color: var(--cream); padding: .7em 1.4em; border-radius: 999px; transition: transform .15s ease, background .15s ease; }
   .btn:hover { background: #8a1f33; transform: translateY(-1px); }
   .bar .btn { background: var(--maple); color: var(--cream); }
   .bar .btn:hover { background: #24100a; }
   .btn.light { background: var(--cream); color: var(--raspberry); }
-  .btn.light:hover { background: #fff; }
 
-  /* scroll story */
-  .story { position: relative; height: 520vh; }
-  .stage {
-    position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%;
-    overflow: hidden;
-  }
+  /* ---------- the stack story ---------- */
+  .story { position: relative; }
+  .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
   canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-  .copy {
+  .words {
     position: absolute; z-index: 2;
-    inset-inline-end: clamp(20px, 4vw, 72px);   /* in RTL this is the left side, where the frame is empty */
-    top: 50%; transform: translateY(-50%);
-    width: min(30vw, 440px);
+    inset-inline-end: clamp(34px, 5.5vw, 96px);
+    top: 50%; transform: translateY(-46%);
+    width: min(36vw, 560px);
     text-align: right;
+    color: var(--txt, var(--cream));
+    transition: color .35s ease;
   }
-  .hero-title {
-    font-family: var(--display); font-weight: 700;
-    font-size: clamp(2.8rem, 6.4vw, 5.6rem);
-    line-height: .95; letter-spacing: -.01em;
-    margin: 0 0 .35em; color: var(--raspberry);
-    transition: opacity .4s ease, transform .4s ease;
+  .heads { position: relative; height: clamp(7.4rem, 16.5vw, 17rem); }
+  .head {
+    position: absolute; inset: auto 0 0 0;
+    font-family: var(--poster); font-weight: 700;
+    font-size: clamp(4rem, 9vw, 9.5rem);
+    line-height: .9; letter-spacing: .005em;
+    margin: 0;
   }
-  .hero-sub {
-    margin: 0 0 1.4em; max-width: 30ch; font-size: 1.15rem;
-    transition: opacity .4s ease;
-  }
-  .hint {
-    font-family: var(--display); font-weight: 500; font-size: .95rem;
-    display: inline-flex; align-items: center; gap: .5em; opacity: .75;
-    transition: opacity .3s ease;
-  }
-  .hint i { display:block; width: 2px; height: 26px; background: currentColor; border-radius: 2px; animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
-  @keyframes drip { 0%{transform:scaleY(.2)} 60%{transform:scaleY(1)} 100%{transform:scaleY(.2); opacity:.2} }
+  .head span { display: block; overflow: hidden; padding-block: .06em; }
+  .head span i { display: block; font-style: normal; transform: translateY(105%); transition: transform .6s cubic-bezier(.2,.9,.2,1); }
+  .head span:nth-child(2) i { transition-delay: .06s; }
+  .head.on span i { transform: none; }
+  .head.long { font-size: clamp(3.3rem, 6.4vw, 6.8rem); }
+  .head.gone span i { transform: translateY(-150%); transition-duration: .45s; transition-delay: 0s; }
+  .head:not(.on) { pointer-events: none; }
+  .head:not(.on):not(.gone) span i { transform: translateY(150%); }
 
-  /* the signature: the order builds as a stack of pill-shaped layers, like the pancakes */
-  .stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 8px; }
-  .layer {
-    font-family: var(--display); font-weight: 600;
-    font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.15;
-    padding: .55em 1em; border-radius: 999px;
-    width: fit-content; max-width: 100%;
-    opacity: 0; transform: translateY(-40px) scale(.96);
-    transition: opacity .45s ease, transform .55s cubic-bezier(.2,1.4,.4,1);
-  }
-  .layer.on { opacity: 1; transform: none; }
-  .layer small { display: block; font-family: var(--body); font-weight: 400; font-size: .62em; opacity: .85; margin-top: .15em; }
-  .l1 { background: var(--cream); color: var(--maple); }
-  .l2 { background: var(--syrup); color: var(--cream); }
-  .l3 { background: var(--cream); color: var(--raspberry); margin-inline-start: 18px; }
-  .l4 { background: var(--maple); color: var(--cream); margin-inline-start: 6px; }
-  .story-title {
-    font-family: var(--display); font-weight: 700;
-    font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1;
-    margin: 0 0 .5em; color: var(--cream);
-    min-height: 2em;
-    transition: color .3s ease;
-  }
-  .phase-hero .story-block { opacity: 0; pointer-events: none; }
-  .story-block { transition: opacity .4s ease; }
-  .phase-story .hero-block { opacity: 0; pointer-events: none; transform: translateY(-50%); }
-  .hero-block { transition: opacity .4s ease; }
-  .copy > div { position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%); }
-  .copy { height: 70vh; }
+  .subs { position: relative; height: 3.4em; margin-top: 1.1rem; }
+  .sub { position: absolute; inset: 0 0 auto 0; margin: 0; font-size: clamp(1rem, 1.25vw, 1.2rem); max-width: 30ch; margin-inline-start: auto; opacity: 0; transition: opacity .35s ease; }
+  .sub.on { opacity: 1; transition-delay: .15s; }
 
-  .meter {
-    position: absolute; z-index: 2; inset-block: 50% auto; inset-inline-start: clamp(14px, 2.5vw, 32px);
-    transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px;
+  .badge {
+    position: absolute; z-index: 2; width: clamp(110px, 11vw, 168px); aspect-ratio: 1;
+    inset-inline-start: clamp(18px, 3.5vw, 56px); bottom: clamp(22px, 6vh, 64px);
+    color: var(--txt, var(--cream)); transition: color .35s ease;
   }
-  .meter span { width: 10px; height: 10px; border-radius: 50%; background: var(--cream); opacity: .45; transition: opacity .3s, transform .3s; }
-  .meter span.on { opacity: 1; transform: scale(1.35); }
+  .badge svg { width: 100%; height: 100%; display: block; }
+  .badge text { font-family: var(--display); font-weight: 600; font-size: 13.5px; letter-spacing: .12em; fill: currentColor; }
+
+  .steps { position: absolute; z-index: 2; inset-inline-end: clamp(10px, 1.6vw, 24px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .steps li { width: 9px; height: 9px; border-radius: 50%; background: var(--txt, var(--cream)); opacity: .35; transition: opacity .3s, transform .3s; }
+  .steps li.on { opacity: 1; transform: scale(1.45); }
+
+  .scrollcue { position: absolute; z-index: 2; inset-inline-end: clamp(20px, 4.5vw, 80px); bottom: 26px; font-family: var(--display); font-size: .95rem; color: var(--txt, var(--cream)); opacity: .8; transition: opacity .3s; display: flex; align-items: center; gap: .5em; }
+  .scrollcue i { width: 2px; height: 24px; background: currentColor; border-radius: 2px; animation: drip 1.8s ease-in-out infinite; transform-origin: top; }
+  @keyframes drip { 0%{transform:scaleY(.2)} 60%{transform:scaleY(1)} 100%{transform:scaleY(.2);opacity:.2} }
 
   /* menu + visit */
   .menu { background: var(--cream); padding: clamp(64px, 10vw, 128px) clamp(20px, 6vw, 96px); }
@@ -161,27 +121,24 @@
   .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(243,233,218,.2); padding-top: 28px; font-size: .9rem; opacity: .85; }
   .foot img { height: 56px; width: auto; }
 
-  .loader { position: absolute; z-index: 3; inset-block-end: 22px; inset-inline-start: 50%; transform: translateX(50%); font-family: var(--display); font-size: .9rem; opacity: .7; transition: opacity .4s; }
 
   @media (max-width: 760px) {
-    .story { height: 460vh; }
-    .copy {
-      inset-inline: 20px; top: auto; bottom: 28px; transform: none;
-      width: auto; height: 46vh;
-    }
-    .copy > div { top: auto; bottom: 0; transform: none; }
-    .phase-story .hero-block { transform: none; }
-    .hero-title { font-size: clamp(2.4rem, 11vw, 3.4rem); }
-    .hero-sub { font-size: 1.02rem; margin-bottom: 1em; }
-    .story-title { font-size: 1.9rem; min-height: 0; }
-    .layer { font-size: 1.05rem; }
-    .meter { inset-block: 96px auto; transform: none; flex-direction: row; inset-inline-start: 50%; translate: 50% 0; }
+    .words { inset-inline: 20px; top: auto; bottom: 30px; transform: none; width: auto; }
+    .heads { height: 7.6rem; }
+    .head { font-size: 5.4rem; }
+    .head.long { font-size: 4rem; }
+    .heads { height: 7.8rem; }
+    .subs { height: 3.2em; margin-top: .6rem; }
+    .sub { font-size: 1rem; }
+    .badge { width: 86px; inset-inline-start: 16px; bottom: auto; top: 92px; }
+    .steps { flex-direction: row; top: auto; bottom: 14px; inset-inline-start: 50%; transform: translateX(50%); }
+    .scrollcue { display: none; }
     .bar .btn { font-size: .95rem; padding: .6em 1.1em; }
-    .copy { width: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .layer, .hero-title, .hint i { transition: none; animation: none; }
+    .head span i, .sub { transition: none; }
+    .scrollcue i { animation: none; }
   }
 </style>
 </head>
@@ -194,29 +151,26 @@
 
 <main id="top">
   <section class="story" id="story" aria-label="הערימה נבנית">
-    <div class="stage phase-hero" id="stage">
+    <div class="stage" id="stage">
       <canvas id="cv" aria-hidden="true"></canvas>
 
-      <div class="copy">
-        <div class="hero-block">
-          <h1 class="hero-title">אצלנו זה<br>רק מתחיל</h1>
-          <p class="hero-sub">משלושה פנקייקים, קצפת וסירופ. את התוספות אתם בוחרים בעצמכם, והטעם מווווושלם.</p>
-          <span class="hint"><i></i>גללו להמשך</span>
-        </div>
-
-        <div class="story-block" aria-live="polite">
-          <h2 class="story-title" id="storyTitle">זה רק מתחיל</h2>
-          <ol class="stack" id="stack">
-            <li class="layer l1" data-at="0.06">שלושה פנקייקים<small>מוקצפים ונאפים לפי הזמנה</small></li>
-            <li class="layer l2" data-at="0.14">קצפת וסירופ מייפל<small>הבסיס של כל ערימה</small></li>
-            <li class="layer l3" data-at="0.34">תותים, פטל ואוכמניות<small>תוספת לבחירתכם</small></li>
-            <li class="layer l4" data-at="0.66">סוכריות צבעוניות<small>תוספת לבחירתכם</small></li>
-          </ol>
-        </div>
+      <div class="words" id="words" aria-live="polite">
+        <div class="heads" id="heads"></div>
+        <div class="subs" id="subs"></div>
       </div>
 
-      <div class="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <div class="loader" id="loader">מכינים את הבצק…</div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <defs><path id="ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <g id="ringRot" style="transform-origin:100px 100px">
+            <text direction="ltr" unicode-bidi="bidi-override"><textPath href="#ring" textLength="486" lengthAdjust="spacing"> • הנמזה יפל הפאנ • סקייקנפ שויאמ • הנמזה יפל הפאנ • סקייקנפ שויאמ</textPath></text>
+          </g>
+          <image href="assets/icon.svg" x="58" y="58" width="84" height="84"/>
+        </svg>
+      </div>
+
+      <ol class="steps" id="steps" aria-hidden="true"></ol>
+      <div class="scrollcue" id="cue"><i></i>גללו, וזה נערם</div>
     </div>
   </section>
 
@@ -283,133 +237,146 @@
 
 <script>
 (() => {
-  const COLORS = ["#e7ccc3", "#e8cec5", "#e9cfc5", "#e8cfc6", "#e8cfc6", "#ecd1c8", "#ecd2c8", "#ecd2c8", "#ead1c7", "#e8d0c6", "#e9d0c6", "#e8d0c6", "#e8cfc6", "#e7cec4", "#e7cec4", "#e7cdc3", "#e6cbc2", "#e5cbc1", "#e5c8c1", "#e4c7be", "#e4c5bc", "#e3c4bc", "#e2c4bb", "#e2c1b9", "#e1beb6", "#dfbbb2", "#ddb8af", "#dbb3ab", "#dab2a8", "#d9afa7", "#d6aba3", "#d7a9a3", "#d4a69f", "#d3a29b", "#d19d97", "#d39c97", "#d19793", "#ce928e", "#ce8f8c", "#cc8c8a", "#cb8886", "#c88481", "#c7807f", "#c77b7c", "#c57778", "#c47476", "#c17073", "#c06b70", "#bf686c", "#bc6669", "#bc6468", "#ba6066", "#b95e64", "#b75a61", "#b6585f", "#b3545c", "#b1525a", "#b05159", "#ae4d56", "#ae4d56", "#ac4a53", "#a94650", "#a9434c", "#a8424d", "#a6404b", "#a33e49", "#a33d48", "#a13b46", "#a03944", "#9f3744", "#9e3643", "#9b3541", "#9b3541", "#9c3642", "#9c3642", "#9c3642", "#9c3642", "#9c3642", "#9c3642", "#9d3743", "#9d3743", "#9c3642", "#9c3642", "#9e3843", "#9e3843", "#9e3843", "#9d3743", "#9e3844", "#9e3844", "#9e3844", "#9f3844", "#9f3844", "#9f3843", "#9f3844", "#9e3844", "#9f3844", "#9e3844", "#9f3945", "#9e3944", "#9f3944", "#9f3943", "#a03943", "#a03842", "#a13942", "#a03944", "#a03943", "#9f3943", "#9f3943", "#9f3943", "#9f3943", "#9f3943", "#a03944", "#a03a43", "#9f3943", "#a13943", "#a13842", "#a03944", "#a03a44", "#a03943", "#a03943", "#a13943", "#a13a44", "#a03a43", "#a03a43", "#a03a43", "#a03a43", "#9f3a43", "#a03a43", "#a13944", "#a13943", "#a03a43", "#a13943", "#a03a44", "#a13a43", "#a13a43", "#a13a43", "#9f3a44", "#a03944", "#a03a43", "#a03943", "#a03943", "#9f3a44"];
+  const COLORS = ["#e7ccc3", "#e8cec5", "#e9cfc5", "#e8cfc6", "#e8cfc6", "#ecd1c8", "#ecd2c8", "#ecd2c8", "#ead1c7", "#e8d0c6", "#e9d0c6", "#e8d0c6", "#e8cfc6", "#e7cec4", "#e7cec4", "#e7cdc3", "#e6cbc2", "#e5cbc1", "#e5c8c1", "#e4c7be", "#e4c5bc", "#e3c4bc", "#e2c4bb", "#e2c1b9", "#e1beb6", "#dfbbb2", "#ddb8af", "#dbb3ab", "#dab2a8", "#d9afa7", "#d6aba3", "#d7a9a3", "#d4a69f", "#d3a29b", "#d19d97", "#d39c97", "#d19793", "#ce928e", "#ce8f8c", "#cc8c8a", "#cb8886", "#c88481", "#c7807f", "#c77b7c", "#c57778", "#c47476", "#c17073", "#c06b70", "#bf686c", "#bc6669", "#bc6468", "#ba6066", "#b95e64", "#b75a61", "#b6585f", "#b3545c", "#b1525a", "#b05159", "#ae4d56", "#ae4d56", "#ac4a53", "#a94650", "#a9434c", "#a8424d", "#a6404b", "#a33e49", "#a33d48", "#a13b46", "#a03944", "#9f3744", "#9e3643", "#9b3541", "#9b3541", "#9c3642", "#9c3642", "#9c3642", "#9c3642", "#9c3642", "#9c3642", "#9d3743", "#9d3743", "#9c3642", "#9c3642", "#9e3843", "#9e3843", "#9e3843", "#9d3743", "#9e3844", "#9e3844", "#9e3844", "#9f3844", "#9f3844", "#9f3843", "#9f3844", "#9e3844", "#9f3844", "#9e3844", "#9f3945", "#9e3944", "#9f3944", "#9f3943", "#a03943", "#a03842", "#a13942", "#a03944", "#a03943", "#9f3943", "#9f3943", "#9f3943", "#9f3943", "#9f3943", "#a03944", "#a03a43", "#9f3943", "#a13943", "#a13842", "#a03944", "#a03a44", "#a03943", "#a03943", "#a13943", "#a13a44", "#a03a43", "#a03a43", "#a03a43", "#a03a43", "#9f3a43", "#a03a43", "#a13944", "#a13943", "#a03a43", "#a13943", "#a03a44", "#a13a43", "#a13a43", "#a13a43", "#9f3a44", "#a03944", "#a03a43", "#a03943", "#a03943", "#9f3a44"];              // background colour of each video frame
+  const STILL = {"s3": "#a16842", "s4": "#dfc386", "s5": "#dbb66e", "s6": "#a96734", "s7": "#e5cdc3"};                // background colour of each still stage
   const N = COLORS.length;
-  const small = Math.min(innerWidth, innerHeight) < 700 || innerWidth < 760;
-  const dir = small ? "frames-m" : "frames";
-  const src = i => `${dir}/f${String(i + 1).padStart(3, "0")}.webp`;
+  const STEPS = [
+    { still: "s3", title: ["אצלנו זה", "רק מתחיל"], sub: "שלושה פנקייקים אווריריים. ומפה, רק עולים." },
+    { still: "s4", title: ["קודם", "חמאה"], sub: "קובייה אחת, בדיוק באמצע." },
+    { still: "s5", title: ["נמס", "לאט"], sub: "חכו שנייה. זה שווה את זה." },
+    { still: "s6", title: ["טובע", "בסירופ"], sub: "מייפל אמיתי, בלי לחסוך." },
+    { still: "s7", title: ["הר של", "קצפת"], sub: "מוקצפת במקום, כמה שנכנס." },
+    { video: [0, 71], title: ["את התוספות", "אתם בוחרים"], sub: "תותים, פטל ואוכמניות טריים." },
+    { video: [71, N - 1], title: ["והטעם", "מווווושלם"], sub: "סוכריות צבעוניות, כי מגיע לכם." }
+  ];
+  const S = STEPS.length;
 
-  const cv = document.getElementById("cv");
-  const ctx = cv.getContext("2d");
-  const stage = document.getElementById("stage");
+  const small = innerWidth < 760 || Math.min(innerWidth, innerHeight) < 700;
+  const fdir = small ? "frames-m" : "frames";
+  const sdir = small ? "stages-m" : "stages";
+
   const story = document.getElementById("story");
-  const layers = [...document.querySelectorAll(".layer")];
-  const dots = [...document.querySelectorAll(".meter span")];
-  const title = document.getElementById("storyTitle");
-  const loader = document.getElementById("loader");
-  const titles = ["זה רק מתחיל", "זה רק מתחיל", "את התוספות אתם בוחרים", "והטעם מווווושלם"];
+  story.style.height = (S * 100 + 60) + "vh";
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const heads = document.getElementById("heads"), subs = document.getElementById("subs");
+  const stepsEl = document.getElementById("steps"), ring = document.getElementById("ringRot");
+  const words = document.getElementById("words"), cue = document.getElementById("cue");
 
-  const imgs = new Array(N);
-  let loaded = 0, cur = -1, want = 0;
+  // build headline + sub per step
+  const H = [], P = [];
+  STEPS.forEach((s, i) => {
+    const h = document.createElement("h2");
+    h.className = "head" + (s.title.join("").length > 12 ? " long" : "");
+    h.innerHTML = s.title.map(t => `<span><i>${t}</i></span>`).join("");
+    if (i) h.setAttribute("aria-hidden", "true");
+    heads.appendChild(h); H.push(h);
+    const p = document.createElement("p");
+    p.className = "sub"; p.textContent = s.sub; subs.appendChild(p); P.push(p);
+    stepsEl.appendChild(document.createElement("li"));
+  });
+  const dots = [...stepsEl.children];
 
-  function load(i) {
-    if (imgs[i]) return;
-    const im = new Image();
-    im.decoding = "async";
-    im.onload = () => { loaded++; if (i === want || cur < 0) draw(want, true); if (loaded >= N) loader.style.opacity = 0; };
-    im.src = src(i);
-    imgs[i] = im;
-  }
-  // load the first frame, then the rest in an order that fills gaps quickly
-  load(0);
-  const order = [];
-  for (let step = 32; step >= 1; step = step >> 1) for (let i = 0; i < N; i += step) order.push(i);
+  // images
+  const stills = {};
+  STEPS.forEach(s => { if (s.still) { const im = new Image(); im.src = `${sdir}/${s.still}.webp`; im.onload = () => render(true); stills[s.still] = im; } });
+  const frames = new Array(N);
+  const loadF = i => { if (frames[i]) return; const im = new Image(); im.onload = () => render(true); im.src = `${fdir}/f${String(i + 1).padStart(3, "0")}.webp`; frames[i] = im; };
+  const order = []; for (let st = 32; st >= 1; st >>= 1) for (let i = 0; i < N; i += st) order.push(i);
   let oi = 0;
-  (function pump() {
-    let n = 0;
-    while (oi < order.length && n < 8) { load(order[oi++]); n++; }
-    if (oi < order.length) setTimeout(pump, 60);
-  })();
-
-  function nearest(i) {
-    for (let d = 0; d < N; d++) {
-      const a = imgs[i - d], b = imgs[i + d];
-      if (a && a.complete && a.naturalWidth) return a;
-      if (b && b.complete && b.naturalWidth) return b;
-    }
-    return null;
-  }
+  setTimeout(function pump() { for (let n = 0; n < 8 && oi < order.length; n++) loadF(order[oi++]); if (oi < order.length) setTimeout(pump, 70); }, 300);
+  const ok = im => im && im.complete && im.naturalWidth;
+  function frame(i) { for (let d = 0; d < N; d++) { if (ok(frames[i - d])) return frames[i - d]; if (ok(frames[i + d])) return frames[i + d]; } return null; }
 
   function size() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    cv.width = Math.round(cv.clientWidth * dpr);
-    cv.height = Math.round(cv.clientHeight * dpr);
-    draw(want, true);
+    cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);
+    render(true);
   }
 
-  function draw(i, force) {
-    if (!force && i === cur) return;
-    const im = nearest(i);
-    if (!im) return;
-    cur = i;
-    const W = cv.width, H = cv.height, iw = im.naturalWidth, ih = im.naturalHeight;
-    const bg = COLORS[i];
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-    document.body.style.background = bg;
+  // place an image the same way for stills and video frames
+  function place(im) {
+    const W = cv.width, Hh = cv.height, iw = im.naturalWidth, ih = im.naturalHeight;
     let s, x, y;
-    if (W / H < 1) {
-      // portrait phone: show the stack large in the upper part of the screen
-      s = (W * 1.62) / iw;
-      x = W / 2 - iw * s * 0.665;
-      y = H * 0.37 - ih * s * 0.5;
-    } else {
-      s = Math.min(Math.max(W / iw, H / ih), (1.25 * W) / iw);   // keep the stack under ~60% of the width
-      x = W * 0.975 - iw * s * 0.92;   // stack sits on the right, text on the left
-      y = (H - ih * s) / 2;
+    if (W / Hh < 1) { s = (W * 1.62) / iw; x = W / 2 - iw * s * 0.665; y = Hh * 0.36 - ih * s * 0.5; }
+    else { s = Math.min(Math.max(W / iw, Hh / ih), (1.25 * W) / iw); x = W * 0.975 - iw * s * 0.92; y = (Hh - ih * s) / 2; }
+    return { x, y, w: iw * s, h: ih * s };
+  }
+  function paint(im, bg, clipTop) {
+    const W = cv.width, Hh = cv.height;
+    ctx.save();
+    if (clipTop > 0) { ctx.beginPath(); ctx.rect(0, clipTop, W, Hh - clipTop); ctx.clip(); }
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, Hh);
+    if (im) {
+      const r = place(im);
+      ctx.drawImage(im, r.x, r.y, r.w, r.h);
+      // soften any frame edge into the flat background
+      const fade = (x0, y0, x1, y1, w, h) => { const g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, bg); g.addColorStop(1, bg + "00"); ctx.fillStyle = g; ctx.fillRect(Math.min(x0, x1) - (x1 < x0 ? 0 : 0), Math.min(y0, y1), w, h); };
+      if (r.y > 0) { ctx.fillRect(0, 0, W, 0); fade(0, r.y, 0, r.y + Hh * 0.07, W, Hh * 0.07); const g = ctx.createLinearGradient(0, r.y + r.h - Hh * 0.1, 0, r.y + r.h); g.addColorStop(0, bg + "00"); g.addColorStop(1, bg); ctx.fillStyle = g; ctx.fillRect(0, r.y + r.h - Hh * 0.1, W, Hh * 0.1 + 1); }
+      if (r.x > 0) fade(r.x, 0, r.x + W * 0.08, 0, W * 0.08, Hh);
     }
-    ctx.drawImage(im, x, y, iw * s, ih * s);
-    if (x > 0) {
-      // narrow screens: blend the left edge of the frame into the background
-      const lg = ctx.createLinearGradient(x, 0, x + W * 0.08, 0);
-      lg.addColorStop(0, bg); lg.addColorStop(1, bg + "00");
-      ctx.fillStyle = lg; ctx.fillRect(x, 0, W * 0.08, H);
-    }
-    if (W / H >= 1 && y > 0) {
-      const tg = ctx.createLinearGradient(0, y, 0, y + H * 0.08);
-      tg.addColorStop(0, bg); tg.addColorStop(1, bg + "00");
-      ctx.fillStyle = tg; ctx.fillRect(0, y, W, H * 0.08);
-      const bgr = ctx.createLinearGradient(0, y + ih * s - H * 0.08, 0, y + ih * s);
-      bgr.addColorStop(0, bg + "00"); bgr.addColorStop(1, bg);
-      ctx.fillStyle = bgr; ctx.fillRect(0, y + ih * s - H * 0.08, W, H * 0.08 + 1);
-    }
-    if (W / H < 1) {
-      // soft fade from the frame into the flat background, so the crop edge never shows
-      const g = ctx.createLinearGradient(0, y + ih * s - H * 0.12, 0, y + ih * s);
-      g.addColorStop(0, bg + "00"); g.addColorStop(1, bg);
-      ctx.fillStyle = g; ctx.fillRect(0, y + ih * s - H * 0.12, W, H * 0.12 + 2);
-      if (y > 0) {
-        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, y + 1);
-        const t = ctx.createLinearGradient(0, y, 0, y + H * 0.06);
-        t.addColorStop(0, bg); t.addColorStop(1, bg + "00");
-        ctx.fillStyle = t; ctx.fillRect(0, y, W, H * 0.06);
-      }
-    }
+    ctx.restore();
+  }
+  const visual = i => {
+    const s = STEPS[i];
+    return s.still ? { im: ok(stills[s.still]) ? stills[s.still] : null, bg: STILL[s.still] } : null;
+  };
+
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const lum = c => (parseInt(c.slice(1, 3), 16) * 299 + parseInt(c.slice(3, 5), 16) * 587 + parseInt(c.slice(5, 7), 16) * 114) / 1000;
+
+  let shown = -1, lastKey = "";
+  function setStep(i, bg) {
+    document.body.style.background = bg;
+    words.style.setProperty("--txt", lum(bg) < 150 ? "var(--cream)" : "var(--maple)");
+    document.querySelector(".badge").style.setProperty("--txt", lum(bg) < 150 ? "var(--cream)" : "var(--raspberry)");
+    stepsEl.style.setProperty("--txt", lum(bg) < 150 ? "var(--cream)" : "var(--maple)");
+    cue.style.setProperty("--txt", lum(bg) < 150 ? "var(--cream)" : "var(--maple)");
+    if (i === shown) return;
+    H.forEach((h, k) => { h.classList.toggle("on", k === i); h.classList.toggle("gone", shown >= 0 && k === shown && k !== i); if (k !== i && k !== shown) h.classList.remove("gone"); h.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+    P.forEach((p, k) => p.classList.toggle("on", k === i));
+    dots.forEach((d, k) => d.classList.toggle("on", k <= i));
+    shown = i;
   }
 
-  const HERO_END = 0.06;
-  function onScroll() {
+  function render(force) {
     const r = story.getBoundingClientRect();
-    const total = story.offsetHeight - innerHeight;
-    const p = Math.min(1, Math.max(0, -r.top / total));
-    // the video plays across the middle of the scroll, with a short hold at each end
-    const vp = Math.min(1, Math.max(0, (p - HERO_END) / 0.86));
-    want = Math.round(vp * (N - 1));
-    draw(want);
-    stage.classList.toggle("phase-hero", p < HERO_END * 0.6);
-    stage.classList.toggle("phase-story", p >= HERO_END * 0.6);
-    let n = 0;
-    layers.forEach(l => { const on = p >= parseFloat(l.dataset.at); l.classList.toggle("on", on); if (on) n++; });
-    dots.forEach((d, k) => d.classList.toggle("on", k < n));
-    title.textContent = titles[Math.max(0, n - 1)];
-    const c = COLORS[want], lum = (parseInt(c.slice(1,3),16)*299 + parseInt(c.slice(3,5),16)*587 + parseInt(c.slice(5,7),16)*114) / 1000;
-    const dark = lum < 150;
-    title.style.color = dark ? "var(--cream)" : "var(--raspberry)";
-    document.querySelector(".hint").style.color = dark ? "var(--cream)" : "var(--ink)";
+    const pos = Math.max(0, Math.min(S - 0.0001, -r.top / innerHeight));
+    const i = Math.floor(pos), t = pos - i;
+    const key = i + ":" + t.toFixed(3);
+    if (!force && key === lastKey) return; lastKey = key;
+    const W = cv.width, Hh = cv.height;
+    const s = STEPS[i];
+    ring.style.transform = `rotate(${pos * 60}deg)`;
+    cue.style.opacity = pos < 0.3 ? 0.8 : 0;
+
+    if (s.video) {
+      const f = Math.round(s.video[0] + (s.video[1] - s.video[0]) * Math.min(1, t / 0.85));
+      loadF(f);
+      const im = frame(f);
+      paint(im, COLORS[f], 0);
+      setStep(i, COLORS[f]);
+      return;
+    }
+    const cur = visual(i);
+    const WIPE = 0.5;
+    if (i > 0 && STEPS[i - 1].still && t < WIPE) {
+      // MELT-style wipe: the next stage rises from the bottom over the current one
+      const prev = visual(i - 1);
+      const k = ease(t / WIPE);
+      paint(prev.im, prev.bg, 0);
+      paint(cur.im, cur.bg, Hh * (1 - k));
+      setStep(k > 0.5 ? i : i - 1, k > 0.5 ? cur.bg : prev.bg);
+    } else {
+      paint(cur.im, cur.bg, 0);
+      setStep(i, cur.bg);
+    }
   }
 
-  addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
-  addEventListener("resize", () => { size(); onScroll(); });
-  size(); onScroll();
+  addEventListener("scroll", () => requestAnimationFrame(() => render(false)), { passive: true });
+  addEventListener("resize", size);
+  size();
+  setStep(0, STILL.s3);
+  requestAnimationFrame(() => H[0].classList.add("on"));
 })();
 </script>
 </body>
