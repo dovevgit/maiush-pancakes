@@ -113,8 +113,10 @@
   @media (max-width: 900px) { .dishes.three, .dishes.four { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .dishes.three { grid-template-columns: 1fr; } .dishes.four { grid-template-columns: repeat(2, 1fr); } .dishes h4, .dishes .price { font-size: 1.1rem; } .dishes p { font-size: .9rem; } }
 
-  .visit { background: var(--maple); color: var(--cream); padding: clamp(64px, 10vw, 128px) clamp(20px, 6vw, 96px) 48px; }
+  .visit { background: var(--maple); color: var(--cream); padding: clamp(96px, 13vw, 180px) clamp(20px, 6vw, 96px) 48px; }
   .visit h2 { color: var(--cream); }
+  .visit { position: relative; }
+  .visit::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: clamp(48px, 7vw, 110px); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none'%3E%3Cpath fill='%23F3E9DA' d='M0 0H1440V52C1330 92 1210 108 1080 84C950 60 860 18 720 22C580 26 500 88 360 96C220 104 110 66 0 44Z'/%3E%3C/svg%3E") no-repeat top / 100% 100%; pointer-events: none; }
   .visit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; max-width: 900px; margin-bottom: 48px; }
   .visit h3 { font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--syrup); margin: 0 0 .3em; }
   .visit p { margin: 0; }
